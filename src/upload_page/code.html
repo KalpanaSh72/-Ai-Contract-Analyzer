@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Contract | AI Analyzer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#73f1e4", "on-surface": "#e5ebfc", "surface-container": "#121a28", "error": "#ff716c" } } } }
+</script>
+<style>
+    body { background-color: #080e1a; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-panel { background: rgba(29, 38, 54, 0.6); backdrop-filter: blur(20px); }
+</style>
+</head>
+<body class="text-on-surface">
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-[#080e1a]/80 backdrop-blur-xl shadow-lg">
+    <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined text-primary text-2xl">description</span>
+        <span class="text-xl font-extrabold text-primary">AI Analyzer</span>
+    </div>
+    <nav class="hidden md:flex gap-8">
+        <a href="index.html" class="text-on-surface opacity-70 hover:opacity-100">Home</a>
+        <a href="upload.html" class="text-primary font-bold">Upload</a>
+        <a href="dashboard.html" class="text-on-surface opacity-70 hover:opacity-100">Dashboard</a>
+    </nav>
+</header>
+<main class="pt-32 pb-24 px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold mb-4">Upload Your Contract</h1>
+        <p class="text-on-surface-variant">Upload PDF, DOC, or TXT files for instant AI risk analysis</p>
+    </div>
+    <div class="glass-panel rounded-3xl p-10 border-2 border-dashed border-outline-variant/30" id="dropZone">
+        <div class="flex flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-2xl bg-surface-container flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-primary text-5xl">cloud_upload</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Drag and drop your contract</h3>
+            <p class="text-on-surface-variant mb-6">PDF, DOC, DOCX, TXT up to 50MB</p>
+            <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" class="hidden">
+            <button id="selectBtn" class="px-8 py-4 rounded-full bg-gradient-to-br from-primary to-[#23b3a8] text-[#002825] font-bold hover:shadow-lg transition-all">Select PDF File</button>
+        </div>
+    </div>
+    <div id="previewCard" class="mt-6 bg-surface-container rounded-2xl p-6 hidden">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                <div>
+                    <p id="fileName" class="font-bold"></p>
+                    <p id="fileSize" class="text-xs text-on-surface-variant"></p>
+                </div>
+            </div>
+            <button id="removeFile" class="p-2 hover:bg-error/10 rounded-full transition-colors">
+                <span class="material-symbols-outlined text-error">delete</span>
+            </button>
+        </div>
+    </div>
+    <div id="loadingSpinner" class="mt-8 text-center hidden">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-primary border-t-transparent"></div>
+        <p class="mt-4 text-on-surface-variant">Analyzing contract with AI...</p>
+    </div>
+    <div id="errorMsg" class="mt-6 p-4 bg-error/10 border border-error rounded-xl text-error hidden"></div>
+    <button id="analyzeBtn" class="w-full mt-8 py-4 rounded-xl bg-primary text-[#002825] font-bold hover:opacity-90 transition-all hidden">Upload & Analyze</button>
+</main>
+<script>
+    const API_URL = 'http://localhost:3000';
+    let selectedFile = null;
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const previewCard = document.getElementById('previewCard');
+    const fileNameSpan = document.getElementById('fileName');
+    const fileSizeSpan = document.getElementById('fileSize');
+    const removeBtn = document.getElementById('removeFile');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const errorMsg = document.getElementById('errorMsg');
+
+    selectBtn.onclick = () => fileInput.click();
+    fileInput.onchange = (e) => handleFile(e.target.files[0]);
+    
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('border-primary'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('border-primary');
+    dropZone.ondrop = (e) => { e.preventDefault(); dropZone.classList.remove('border-primary'); handleFile(e.dataTransfer.files[0]); };
+    removeBtn.onclick = () => { selectedFile = null; previewCard.classList.add('hidden'); analyzeBtn.classList.add('hidden'); fileInput.value = ''; };
+    
+    function handleFile(file) {
+        if (!file) return;
+        const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+        if (!validTypes.includes(file.type)) {
+            showError('Invalid file type. Please upload PDF, DOC, DOCX, or TXT files.');
+            return;
+        }
+        if (file.size > 50 * 1024 * 1024) {
+            showError('File too large. Maximum size is 50MB.');
+            return;
+        }
+        selectedFile = file;
+        fileNameSpan.textContent = file.name;
+        fileSizeSpan.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB`;
+        previewCard.classList.remove('hidden');
+        analyzeBtn.classList.remove('hidden');
+        errorMsg.classList.add('hidden');
+    }
+    
+    function showError(msg) { errorMsg.textContent = msg; errorMsg.classList.remove('hidden'); setTimeout(() => errorMsg.classList.add('hidden'), 5000); }
+    
+    analyzeBtn.onclick = async () => {
+        if (!selectedFile) return;
+        const formData = new FormData();
+        formData.append('contract', selectedFile);
+        loadingSpinner.classList.remove('hidden');
+        analyzeBtn.disabled = true;
+        try {
+            const response = await fetch(`${API_URL}/api/upload`, { method: 'POST', body: formData });
+            const data = await response.json();
+            if (data.success) {
+                localStorage.setItem('lastAnalysis', JSON.stringify(data.analysis));
+                localStorage.setItem('analysisId', data.analysisId);
+                window.location.href = 'dashboard.html';
+            } else { showError(data.error || 'Upload failed'); }
+        } catch (err) { showError('Connection error. Make sure the server is running.'); }
+        finally { loadingSpinner.classList.add('hidden'); analyzeBtn.disabled = false; }
+    };
+</script>
+</body>
+</html>

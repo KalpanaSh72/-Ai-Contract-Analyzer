@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Analyzer - Result Details</title>
+<script src="https://cdn.tailwindcss.net?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-dim": "#65b5ef",
+                        "primary-fixed": "#73f1e4",
+                        "on-primary": "#005852",
+                        "tertiary-container": "#74c3fe",
+                        "on-surface-variant": "#a5abbb",
+                        "on-secondary-fixed-variant": "#525c6e",
+                        "primary-dim": "#63e2d6",
+                        "inverse-surface": "#f9f9ff",
+                        "surface-dim": "#080e1a",
+                        "outline-variant": "#424855",
+                        "on-tertiary": "#00466a",
+                        "on-surface": "#e5ebfc",
+                        "background": "#080e1a",
+                        "secondary-container": "#3d4759",
+                        "on-tertiary-container": "#003c5c",
+                        "surface-bright": "#232c3e",
+                        "on-primary-fixed": "#00443f",
+                        "tertiary": "#95cfff",
+                        "surface-variant": "#1d2636",
+                        "tertiary-fixed-dim": "#65b5ef",
+                        "surface-container-highest": "#1d2636",
+                        "primary": "#73f1e4",
+                        "inverse-primary": "#006b64",
+                        "on-background": "#e5ebfc",
+                        "surface-container": "#121a28",
+                        "surface": "#080e1a",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary": "#485264",
+                        "tertiary-fixed": "#74c3fe",
+                        "on-primary-fixed-variant": "#00635c",
+                        "inverse-on-surface": "#4f5563",
+                        "on-secondary-fixed": "#364051",
+                        "error-container": "#9f0519",
+                        "surface-container-high": "#18202f",
+                        "on-secondary-container": "#c6d1e6",
+                        "surface-tint": "#73f1e4",
+                        "on-primary-container": "#002825",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed": "#00253b",
+                        "error-dim": "#d7383b",
+                        "secondary-fixed-dim": "#cbd5eb",
+                        "secondary": "#d9e3f9",
+                        "on-error-container": "#ffa8a3",
+                        "on-error": "#490006",
+                        "outline": "#6f7584",
+                        "primary-container": "#23b3a8",
+                        "primary-fixed-dim": "#63e2d6",
+                        "on-tertiary-fixed-variant": "#004669",
+                        "surface-container-low": "#0d1320",
+                        "secondary-dim": "#cbd5eb",
+                        "secondary-fixed": "#d9e3f9"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(29, 38, 54, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        /* No-line rule: boundaries defined by color shifts */
+        .risk-highlight-high {
+            background: rgba(159, 5, 25, 0.15);
+            border-left: 4px solid #ff716c;
+        }
+        .risk-highlight-medium {
+            background: rgba(35, 179, 168, 0.1);
+            border-left: 4px solid #73f1e4;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-[#080e1a]/80 backdrop-blur-xl shadow-[0_24px_48px_rgba(0,0,0,0.4)]">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#1d2636]/50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#73f1e4]">menu</span>
+</button>
+<h1 class="text-xl font-extrabold tracking-tighter text-[#73f1e4] font-['Plus_Jakarta_Sans']">AI Analyzer</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#e5ebfc] opacity-70 hover:opacity-100 transition-colors text-sm font-bold" href="#">Home</a>
+<a class="text-[#e5ebfc] opacity-70 hover:opacity-100 transition-colors text-sm font-bold" href="#">Upload</a>
+<a class="text-[#73f1e4] font-bold text-sm" href="#">Dashboard</a>
+</nav>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional woman in a modern architectural setting with soft blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYuO9bqcW8QNJelJ5li7saj60Z203I5HjWLFho0GHcrAM049tAqrppiSTitErtKY26orDTh-p3FRyci4aWc3uLAyLCpMBwgweVVqrxRvJkYcv-gMPDFnc8F67tQWhR6xUrHGftIaJfNZglZsUht7mgsskMnurgeusSYfVgiLhHASwlRn8aYosWcG6kr-I74gySAlvT5X4hx7E13UuVSA2xyka-D1VmvdELccA8abp8FtkueU6qJz4YCzw3snO78opulMjD97tLC6o"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Sidebar: Risk Summary & Spectrum -->
+<aside class="lg:col-span-4 space-y-8 order-2 lg:order-1">
+<section class="p-8 rounded-3xl bg-surface-container-low shadow-2xl relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-on-surface-variant font-bold text-xs uppercase tracking-widest mb-2">Overall Risk Score</p>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-6xl font-extrabold tracking-tighter text-primary">72</span>
+<span class="text-on-surface-variant font-medium">/ 100</span>
+</div>
+<!-- Risk Spectrum Component -->
+<div class="relative h-2 w-full bg-surface-container-highest rounded-full mb-2 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-tertiary to-error"></div>
+<div class="absolute top-0 bottom-0 w-1 bg-on-surface shadow-[0_0_10px_white] left-[72%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">
+<span>Safe</span>
+<span>Moderate</span>
+<span>High Risk</span>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute -top-12 -right-12 w-40 h-40 bg-primary/10 blur-[80px] rounded-full"></div>
+</section>
+<section class="space-y-4">
+<h3 class="text-xl font-bold tracking-tight text-on-surface px-2">Critical Findings</h3>
+<!-- Risk Cards: No lines, spacing-4 for separation -->
+<div class="space-y-4">
+<div class="p-6 bg-surface-container rounded-2xl risk-highlight-high">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-error text-lg">warning</span>
+<span class="text-error font-bold text-xs uppercase tracking-widest">Liability Cap Missing</span>
+</div>
+<p class="text-sm text-on-surface/90 leading-relaxed mb-4">The current wording allows for unlimited indirect damages which may expose the firm to catastrophic legal claims.</p>
+<button class="text-primary font-bold text-xs hover:underline transition-all">View Clause</button>
+</div>
+<div class="p-6 bg-surface-container rounded-2xl risk-highlight-medium">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-lg">info</span>
+<span class="text-primary font-bold text-xs uppercase tracking-widest">Ambiguous Termination</span>
+</div>
+<p class="text-sm text-on-surface/90 leading-relaxed mb-4">"Reasonable notice" is not defined numerically. Recommendation: Specify 30-day minimum written notice.</p>
+<button class="text-primary font-bold text-xs hover:underline transition-all">View Clause</button>
+</div>
+</div>
+</section>
+</aside>
+<!-- Main Content: Contract View -->
+<article class="lg:col-span-8 order-1 lg:order-2">
+<div class="glass-panel p-8 md:p-12 rounded-[2rem] shadow-2xl min-h-[800px] border border-outline-variant/5">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary-container rounded-full text-[10px] font-bold uppercase tracking-widest">In Review</span>
+<span class="text-on-surface-variant text-xs">Updated 2h ago</span>
+</div>
+<h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Service_Master_Agreement_v4.pdf</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-highest text-primary font-bold rounded-full text-sm hover:bg-surface-container-highest/80 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Export
+                        </button>
+<button class="px-6 py-2.5 bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-bold rounded-full text-sm shadow-lg shadow-primary/20 active:scale-95 transition-all">
+                            Approve
+                        </button>
+</div>
+</div>
+<div class="space-y-8 text-on-surface/80 leading-[1.8] font-light md:text-lg">
+<p>This Service Master Agreement (the "Agreement") is entered into as of October 24, 2023, between <span class="text-on-surface font-semibold underline decoration-primary/30 decoration-2">Digital Flow Systems LLC</span> ("Client") and <span class="text-on-surface font-semibold underline decoration-primary/30 decoration-2">Arcturus Cloud Solutions</span> ("Provider").</p>
+<h4 class="text-on-surface font-bold text-xl pt-6">1. Scope of Services</h4>
+<p>Provider shall deliver the cloud architecture services as defined in Exhibit A. All services shall be performed in a professional manner consistent with industry standards.</p>
+<div class="relative group">
+<p class="p-4 rounded-xl transition-all duration-300 bg-error/5 border-l-4 border-error/40 cursor-help">
+<span class="text-on-surface">2.2 Indirect Damages.</span> To the maximum extent permitted by law, neither party shall be liable for any indirect, incidental, special, or consequential damages arising out of this agreement, unless such damages were foreseeable at the time of signing.
+                        </p>
+<!-- Tooltip -->
+<div class="absolute bottom-full left-0 mb-4 w-72 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-20">
+<div class="bg-surface-container-highest p-4 rounded-2xl shadow-2xl border border-outline-variant/20">
+<div class="flex items-center gap-2 mb-2 text-error">
+<span class="material-symbols-outlined text-sm">gavel</span>
+<span class="text-[10px] font-black uppercase tracking-widest">High Severity</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">The phrase "unless foreseeable" creates a massive loophole for litigation. Recommend deleting this exception to maintain a clean exclusion.</p>
+</div>
+</div>
+</div>
+<h4 class="text-on-surface font-bold text-xl pt-6">3. Termination</h4>
+<div class="relative group">
+<p class="p-4 rounded-xl transition-all duration-300 bg-primary/5 border-l-4 border-primary/40 cursor-help">
+                            Either party may terminate this Agreement for convenience by providing reasonable written notice to the other party.
+                        </p>
+<!-- Tooltip -->
+<div class="absolute bottom-full left-0 mb-4 w-72 opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-20">
+<div class="bg-surface-container-highest p-4 rounded-2xl shadow-2xl border border-outline-variant/20">
+<div class="flex items-center gap-2 mb-2 text-primary">
+<span class="material-symbols-outlined text-sm">description</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Clarification</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">"Reasonable notice" is a litigation magnet. Defining this as "30 days" or "60 days" provides operational certainty for both parties.</p>
+</div>
+</div>
+</div>
+<p>4. Confidentiality. Both parties agree to maintain the strict confidentiality of all Proprietary Information exchanged during the term of this Agreement and for five years thereafter.</p>
+</div>
+</div>
+</article>
+</main>
+<!-- BottomNavBar (Visible on mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#0d1320]/60 backdrop-blur-2xl shadow-[0_-12px_32px_rgba(0,0,0,0.3)] rounded-t-3xl">
+<button class="flex flex-col items-center justify-center text-[#e5ebfc] opacity-60 px-5 py-2 hover:opacity-100 transition-opacity active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-semibold font-['Plus_Jakarta_Sans'] uppercase tracking-widest mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#e5ebfc] opacity-60 px-5 py-2 hover:opacity-100 transition-opacity active:scale-90 duration-150">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="text-[10px] font-semibold font-['Plus_Jakarta_Sans'] uppercase tracking-widest mt-1">Upload</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-gradient-to-br from-[#73f1e4] to-[#23b3a8] text-[#080e1a] rounded-2xl px-5 py-2 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-semibold font-['Plus_Jakarta_Sans'] uppercase tracking-widest mt-1">Dashboard</span>
+</button>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 blur-[150px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-tertiary/5 blur-[150px] rounded-full"></div>
+</div>
+</body></html>

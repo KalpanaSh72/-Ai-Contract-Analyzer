@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Contract Risk Analyzer | The Digital Jurist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#73f1e4",
+                    "on-surface": "#e5ebfc",
+                    "surface-container": "#121a28",
+                    "surface-container-highest": "#1d2636",
+                    "on-surface-variant": "#a5abbb",
+                    "error": "#ff716c",
+                    "tertiary": "#95cfff",
+                },
+                fontFamily: { "body": ["Plus Jakarta Sans"] }
+            }
+        }
+    }
+</script>
+<style>
+    body { background-color: #080e1a; color: #e5ebfc; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .text-gradient { background: linear-gradient(135deg, #73f1e4 0%, #23b3a8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .glass-panel { background: rgba(29, 38, 54, 0.6); backdrop-filter: blur(20px); }
+</style>
+</head>
+<body class="selection:bg-primary/30">
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-[#080e1a]/80 backdrop-blur-xl shadow-lg">
+    <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined text-primary text-2xl">description</span>
+        <span class="text-xl font-extrabold text-primary">AI Analyzer</span>
+    </div>
+    <nav class="hidden md:flex gap-8">
+        <a href="index.html" class="text-primary font-bold">Home</a>
+        <a href="upload.html" class="text-on-surface opacity-70 hover:opacity-100">Upload</a>
+        <a href="dashboard.html" class="text-on-surface opacity-70 hover:opacity-100">Dashboard</a>
+    </nav>
+</header>
+<main class="pt-16">
+    <section class="relative min-h-[700px] flex items-center px-6 lg:px-24">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex px-4 py-1.5 rounded-full bg-surface-container text-primary text-xs font-bold uppercase border border-outline-variant/15">
+                    <span class="mr-2">●</span> The Future of Legal Intelligence
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-[1.1]">
+                    AI Contract <span class="text-gradient">Risk Analyzer</span>
+                </h1>
+                <p class="text-xl text-on-surface-variant">Upload contracts and detect risks using AI. Transform dense legal jargon into actionable insights.</p>
+                <div class="flex gap-4">
+                    <a href="upload.html" class="px-8 py-4 bg-gradient-to-br from-primary to-[#23b3a8] text-[#002825] font-bold rounded-full shadow-lg hover:scale-105 transition-transform inline-flex items-center gap-2">
+                        Analyze Contract <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="dashboard.html" class="px-8 py-4 bg-surface-container-highest text-primary font-bold rounded-full hover:bg-surface-container transition-colors">View Demo</a>
+                </div>
+            </div>
+            <div class="glass-panel p-4 rounded-[2.5rem] shadow-2xl">
+                <div class="aspect-square rounded-3xl overflow-hidden bg-surface-container">
+                    <img src="https://placehold.co/600x400/1d2636/73f1e4?text=AI+Analysis" class="w-full h-full object-cover opacity-80">
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="py-10 px-6 text-center text-on-surface-variant text-sm border-t border-outline-variant/10">
+    <p>© 2024 Digital Jurist AI. All rights reserved.</p>
+</footer>
+</body>
+</html>
